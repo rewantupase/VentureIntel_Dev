@@ -19,15 +19,15 @@ interface NodeDef {
 }
 
 const NODES: NodeDef[] = [
-  { id:"product",     name:"Product",     subtitle:"Tech Taxonomy",    category:"Technical Footprint",   icon:Layers,     details:"Evaluates core product features, UX differentiation, and architecture stack.",               col:-1, row:-1 },
-  { id:"team",        name:"Team",        subtitle:"Leadership",       category:"Human Capital",          icon:Users,      details:"Maps executive backgrounds, founder track records, and hiring velocity.",                    col: 0, row:-1 },
-  { id:"market",      name:"Market",      subtitle:"Macro Signals",    category:"Macro Intelligence",     icon:TrendingUp, details:"Monitors TAM expansion, regulatory shifts, and category growth velocity.",                  col: 1, row:-1 },
-  { id:"risk",        name:"Risk",        subtitle:"Anomaly Guard",    category:"Verification Guard",     icon:ShieldAlert,details:"Cross-checks statements against primary sources to surface hallucinations.",               col:-1, row: 0 },
-  { id:"hub",         name:"Intel Hub",   subtitle:"Central Core",     category:"",                       icon:Zap,        details:"", col: 0, row: 0, isHub: true },
-  { id:"funding",     name:"Funding",     subtitle:"Capital Signals",  category:"Financial Signals",      icon:DollarSign, details:"Tracks venture rounds, valuation estimates, investor sentiment & cap table hints.",          col: 1, row: 0 },
-  { id:"insights",    name:"Insights",    subtitle:"Synthesis",        category:"Synthesis Engine",       icon:Zap,        details:"Fuses multi-source evidence into high-confidence narrative synthesis.",                     col:-1, row: 1 },
-  { id:"trends",      name:"Trends",      subtitle:"Momentum",         category:"Signal Processing",      icon:Activity,   details:"Tracks developer traction, search volume velocity, and social momentum.",                   col: 0, row: 1 },
-  { id:"competitors", name:"Competitors", subtitle:"Landscape Map",    category:"Competitive Discovery",  icon:Target,     details:"Discovers direct, indirect, and emerging market substitutes automatically.",                col: 1, row: 1 },
+  { id: "product", name: "Product", subtitle: "Tech Taxonomy", category: "Technical Footprint", icon: Layers, details: "Evaluates core product features, UX differentiation, and architecture stack.", col: -1, row: -1 },
+  { id: "team", name: "Team", subtitle: "Leadership", category: "Human Capital", icon: Users, details: "Maps executive backgrounds, founder track records, and hiring velocity.", col: 0, row: -1 },
+  { id: "market", name: "Market", subtitle: "Macro Signals", category: "Macro Intelligence", icon: TrendingUp, details: "Monitors TAM expansion, regulatory shifts, and category growth velocity.", col: 1, row: -1 },
+  { id: "risk", name: "Risk", subtitle: "Anomaly Guard", category: "Verification Guard", icon: ShieldAlert, details: "Cross-checks statements against primary sources to surface hallucinations.", col: -1, row: 0 },
+  { id: "hub", name: "Intel Hub", subtitle: "Central Core", category: "", icon: Zap, details: "", col: 0, row: 0, isHub: true },
+  { id: "funding", name: "Funding", subtitle: "Capital Signals", category: "Financial Signals", icon: DollarSign, details: "Tracks venture rounds, valuation estimates, investor sentiment & cap table hints.", col: 1, row: 0 },
+  { id: "insights", name: "Insights", subtitle: "Synthesis", category: "Synthesis Engine", icon: Zap, details: "Fuses multi-source evidence into high-confidence narrative synthesis.", col: -1, row: 1 },
+  { id: "trends", name: "Trends", subtitle: "Momentum", category: "Signal Processing", icon: Activity, details: "Tracks developer traction, search volume velocity, and social momentum.", col: 0, row: 1 },
+  { id: "competitors", name: "Competitors", subtitle: "Landscape Map", category: "Competitive Discovery", icon: Target, details: "Discovers direct, indirect, and emerging market substitutes automatically.", col: 1, row: 1 },
 ];
 
 // Render back-to-front (isometric z-order: sort by col+row asc, then col asc)
@@ -36,15 +36,15 @@ const RENDER_ORDER = [...NODES].sort((a, b) =>
 );
 
 /* ─── Geometry ──────────────────────────────────────────────────────── */
-const S   = 80;   // half-span of cube top face
-const H   = 52;   // wall height (agent cubes)
-const SH  = 98;   // hub half-span
-const HH  = 65;   // hub wall height
+const S = 80;   // half-span of cube top face
+const H = 52;   // wall height (agent cubes)
+const SH = 98;   // hub half-span
+const HH = 65;   // hub wall height
 
 const SVG_W = 600;
 const SVG_H = 520;
-const OX    = SVG_W / 2;
-const OY    = 195; // isometric origin Y (hub top-vertex)
+const OX = SVG_W / 2;
+const OY = 195; // isometric origin Y (hub top-vertex)
 
 
 function isoPos(col: number, row: number) {
@@ -57,16 +57,16 @@ function isoPos(col: number, row: number) {
 function cubeGeom(tx: number, ty: number, s: number, h: number) {
   const TL = [tx - s, ty + s * .5];
   const TR = [tx + s, ty + s * .5];
-  const TC = [tx,     ty          ];
-  const BC = [tx,     ty + s      ];
+  const TC = [tx, ty];
+  const BC = [tx, ty + s];
   const BL = [tx - s, ty + s * .5 + h];
   const BR = [tx + s, ty + s * .5 + h];
-  const BB = [tx,     ty + s      + h];
+  const BB = [tx, ty + s + h];
   return {
-    topFace:   [TC, TR, BC, TL],
-    leftFace:  [TL, BC, BB, BL],
+    topFace: [TC, TR, BC, TL],
+    leftFace: [TL, BC, BB, BL],
     rightFace: [BC, TR, BR, BB],
-    center:    { x: tx, y: ty + s * .5 + h * .5 },
+    center: { x: tx, y: ty + s * .5 + h * .5 },
     topCenter: { x: tx, y: ty + s * .5 },
   };
 }
@@ -100,38 +100,38 @@ export default function HeroAgentUniverse({ onZoomUniverse }: HeroAgentUniverseP
         <defs>
           {/* Glow filters */}
           <filter id="glowSm" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="3" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
           <filter id="glowMd" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="7" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
           <filter id="glowLg" x="-120%" y="-120%" width="340%" height="340%">
-            <feGaussianBlur stdDeviation="14" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <feGaussianBlur stdDeviation="14" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
 
           {/* Hub top face gradient */}
           <linearGradient id="hubTop" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%"   stopColor="#DFE104" stopOpacity="0.55"/>
-            <stop offset="100%" stopColor="#9a9c00" stopOpacity="0.35"/>
+            <stop offset="0%" stopColor="#DFE104" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#9a9c00" stopOpacity="0.35" />
           </linearGradient>
 
           {/* Hub left/right face */}
           <linearGradient id="hubLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%"   stopColor="#2a2a00"/>
-            <stop offset="100%" stopColor="#0e0e00"/>
+            <stop offset="0%" stopColor="#2a2a00" />
+            <stop offset="100%" stopColor="#0e0e00" />
           </linearGradient>
           <linearGradient id="hubRight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%"   stopColor="#1e1e00"/>
-            <stop offset="100%" stopColor="#090900"/>
+            <stop offset="0%" stopColor="#1e1e00" />
+            <stop offset="100%" stopColor="#090900" />
           </linearGradient>
 
           {/* Agent top face hover */}
           <linearGradient id="agentTopHover" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%"   stopColor="#DFE104" stopOpacity="0.6"/>
-            <stop offset="100%" stopColor="#8a8c00" stopOpacity="0.3"/>
+            <stop offset="0%" stopColor="#DFE104" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#8a8c00" stopOpacity="0.3" />
           </linearGradient>
         </defs>
 
@@ -139,7 +139,7 @@ export default function HeroAgentUniverse({ onZoomUniverse }: HeroAgentUniverseP
         {Array.from({ length: 28 }).map((_, i) => {
           const bx = 40 + ((i * 73) % 520);
           const by = 20 + ((i * 57 + 13) % 440);
-          const r  = 0.6 + (i % 3) * 0.5;
+          const r = 0.6 + (i % 3) * 0.5;
           return (
             <circle key={i} cx={bx} cy={by} r={r}
               fill="#DFE104" fillOpacity={0.08 + (i % 4) * 0.04}
@@ -194,24 +194,23 @@ export default function HeroAgentUniverse({ onZoomUniverse }: HeroAgentUniverseP
 
         {/* ── Cubes (back to front z-order) ───────────────────────── */}
         {RENDER_ORDER.map((node) => {
-          const pos  = isoPos(node.col, node.row);
-          const s    = node.isHub ? SH : S;
-          const h    = node.isHub ? HH : H;
+          const pos = isoPos(node.col, node.row);
+          const s = node.isHub ? SH : S;
+          const h = node.isHub ? HH : H;
           const geom = cubeGeom(pos.x, pos.y, s, h);
-          const isHov   = hovered === node.id;
-          const anyHov  = hovered !== null;
-          const dimmed  = anyHov && !isHov && !node.isHub;
-          const Icon    = node.icon;
+          const isHov = hovered === node.id;
+          const anyHov = hovered !== null;
+          const dimmed = anyHov && !isHov && !node.isHub;
 
           // Face colors
-          const topFill   = node.isHub
+          const topFill = node.isHub
             ? "url(#hubTop)"
             : isHov
               ? "url(#agentTopHover)"
               : `rgba(223,225,4,${dimmed ? 0.02 : 0.06})`;
-          const leftFill  = node.isHub ? "url(#hubLeft)"  : dimmed ? "#0c0c00" : isHov ? "#252400" : "#1a1900";
+          const leftFill = node.isHub ? "url(#hubLeft)" : dimmed ? "#0c0c00" : isHov ? "#252400" : "#1a1900";
           const rightFill = node.isHub ? "url(#hubRight)" : dimmed ? "#080800" : isHov ? "#1a1900" : "#121100";
-          const strokeOp  = dimmed ? 0.12 : isHov ? 0.9 : node.isHub ? 0.6 : 0.35;
+          const strokeOp = dimmed ? 0.12 : isHov ? 0.9 : node.isHub ? 0.6 : 0.35;
 
           return (
             <g
@@ -372,7 +371,7 @@ export default function HeroAgentUniverse({ onZoomUniverse }: HeroAgentUniverseP
           // Convert SVG coords to % of container
           const leftPct = (nodePos.x / SVG_W) * 100;
           // Top of the cube's top-face vertex, then shift up ~18% for "3cm above"
-          const topPct  = (nodePos.y / SVG_H) * 100 - 20;
+          const topPct = (nodePos.y / SVG_H) * 100 - 20;
           return (
             <motion.div
               key={hoveredNode.id}
