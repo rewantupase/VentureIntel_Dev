@@ -128,7 +128,6 @@ checkpoints/
 weights/
 
 # Large datasets
-data/
 datasets/
 *.csv
 *.parquet
