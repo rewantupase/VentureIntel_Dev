@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 
 # Keep this low for Render Free
-MAX_SOURCES = 5
+MAX_SOURCES = 10
 
 # Prevent huge pages from consuming RAM
 MAX_CONTENT_CHARS = 20000
