@@ -31,7 +31,7 @@ export default function FinalCTA() {
               aria-hidden="true"
             >
               <div className="w-full opacity-[0.07]">
-                <Marquee speed={80} gradient={false}>
+                <Marquee speed={25} gradient={false}>
                   <span className="text-[clamp(3rem,9vw,10rem)] font-extrabold tracking-tighter text-[#DFE104] uppercase leading-none mx-6 whitespace-nowrap">
                     RESEARCH THE COMPANY BEHIND THE PITCH //
                   </span>

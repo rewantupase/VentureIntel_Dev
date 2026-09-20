@@ -98,9 +98,12 @@ b, strong {
   color: #000000;
 }
 
-.kinetic-card-invert:hover * {
-  color: #000000 !important;
-  border-color: #000000 !important;
+.kinetic-card-invert:hover h1,
+.kinetic-card-invert:hover h2,
+.kinetic-card-invert:hover h3,
+.kinetic-card-invert:hover h4,
+.kinetic-card-invert:hover p {
+  color: #000000;
 }
 
 /* Kinetic Buttons */

@@ -55,7 +55,7 @@ function Connector({ index }: { index: number }) {
       <div
         className="absolute h-2.5 w-2.5 rounded-none bg-[#DFE104] shadow-[0_0_8px_rgba(223,225,4,0.8)]"
         style={{
-          animation: `travelRight 1.8s ease-in-out ${index * 0.36}s infinite`,
+          animation: `travelRight 4.5s ease-in-out ${index * 0.9}s infinite`,
           left: "0%",
         }}
       />

@@ -126,7 +126,7 @@ export default function Hero() {
 
       {/* Ticker strip */}
       <div className="w-full bg-[#DFE104] text-black py-3 border-t-2 border-black font-sans font-extrabold text-xs md:text-sm tracking-tighter uppercase overflow-hidden shadow-[0_4px_20px_rgba(223,225,4,0.25)]">
-        <Marquee speed={85} gradient={false}>
+        <Marquee speed={25} gradient={false}>
           <div className="flex items-center gap-8 mx-4">
             <span className="flex items-center gap-2">
               <Zap className="w-4 h-4 fill-black text-black" /> PARALLEL MULTI-AGENT SWARM

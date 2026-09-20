@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="border-t-2 border-[#3F3F46] bg-[#09090B] relative z-20 print:hidden overflow-hidden">
       {/* Footer Top Marquee Banner */}
       <div className="bg-[#DFE104] text-black py-3 border-b-2 border-black font-sans font-extrabold text-sm md:text-base tracking-tighter uppercase">
-        <Marquee speed={70} gradient={false}>
+        <Marquee speed={25} gradient={false}>
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="flex items-center gap-6 mx-4">
               <span>VENTUREINTEL RESEARCH LAB</span>

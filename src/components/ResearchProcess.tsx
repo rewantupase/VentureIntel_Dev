@@ -269,7 +269,7 @@ export default function ResearchProcess({
 
       {/* Integrated Live Yellow Ticker in Main Section */}
       <div className="bg-[#DFE104] text-black py-3 mb-8 border-2 border-black font-sans font-extrabold text-xs md:text-sm tracking-tighter uppercase overflow-hidden shadow-[4px_4px_0px_#000000]">
-        <Marquee speed={80} gradient={false}>
+        <Marquee speed={25} gradient={false}>
           <div className="flex items-center gap-6 mx-4">
             <span className="flex items-center gap-1.5">
               <Zap className="w-4 h-4 fill-black text-black" /> ANALYZING COMPANY: {companyName.toUpperCase()}
